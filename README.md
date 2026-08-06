@@ -136,7 +136,6 @@ Through this project I learned how to:
 
 ## 🔮 Future Improvements
 
-- Add Docker Health Checks
 - Deploy to Kubernetes (Amazon EKS)
 - Implement CI/CD using Jenkins or GitHub Actions
 - Push Docker images to Docker Hub automatically
