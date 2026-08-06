@@ -12,7 +12,14 @@ services:
 
     volumes:
       - mysql-data:/var/lib/mysql
-  
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
     restart: unless-stopped
   
   nginx:
@@ -41,6 +48,13 @@ services:
 
     depends_on:
       - mysql
+    
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5000/api/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
     restart: unless-stopped
 
